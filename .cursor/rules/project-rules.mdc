@@ -1,0 +1,62 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+Tech Stack Rules
+Backend: Node.js + Express.js (no NestJS)
+Frontend: ReactJS + Tailwind CSS
+Database: MySQL
+Separate repos for backend and frontend
+No Redis, no Docker, no Kubernetes, no AWS/S3 — keep it simple
+
+Project Setup
+Backend runs on http://localhost:4041
+Frontend runs on http://localhost:3333
+Provide .env.example in each repo
+Include ESLint + Prettier configs
+Authentication & Security
+Use JWT for authentication
+Passwords hashed with bcrypt
+Role-based access control (superadmin, org_admin, manager, staff)
+JWT expiry + refresh token support
+Role-based middleware for route protection
+Database Design
+Every record linked to org_id (multi-organization support)
+Key tables: users, organizations, roles, projects, tasks, materials, stocks, purchase_orders, grns, labourers, attendance, daily_reports, notifications, audit_logs, attachments
+Use migrations for schema updates
+Provide seed data (admin user + org)
+File Uploads
+Store files in local /uploads/ folder
+Metadata saved in attachments table
+Endpoint for upload + download with access checks
+Core Features
+Projects & Tasks with Kanban + Gantt view
+Materials & Stock management
+Purchase Orders (PO) + Goods Received Notes (GRN)
+Labour & Attendance with photo + geotag (mobile-friendly)
+Daily Reports with PDF export and photos
+Notifications (DB-based, no Redis)
+Reports & Dashboards (progress, materials, labour trends)
+Admin console for users, roles, org settings
+Audit logs for every critical action
+Frontend Rules
+Responsive layout (works on desktop, tablet, mobile)
+Use Tailwind for styling
+Use Recharts (or similar) for dashboards
+Provide reusable components (forms, tables, modals, upload widgets)
+Testing & Documentation
+Backend: Jest unit tests + integration tests
+Frontend: Cypress E2E tests
+Swagger API docs at /docs
+README with clear setup instructions
+Non-Functional Requirements
+Pagination for list APIs
+Secure all sensitive endpoints with role checks
+Logs in audit trail for approvals, edits, deletions
+Localization support (English default, but i18n-ready)
+Database details are
+DB NAME - cmsdb
+DB USER - cmsdbadmin
+PASSWORD - nUUBQ6fnEUuiIoDTLXO2
+HOST_NAME - 89.116.34.49
